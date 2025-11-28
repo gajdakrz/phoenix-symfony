@@ -1,0 +1,26 @@
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel">
+                    {{ (user|default(null)) ? 'Edytuj użytkownika Id: ' ~ user.id : 'Stwórz użytkownika' }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            {{ form_start(form, {
+                'action': (user|default(null)) ? path('app_user_edit', {'id': user.id}) : path('app_user_new')
+            }) }}
+            <div class="modal-body">
+                {{ form_row(form.firstName) }}
+                {{ form_row(form.lastName) }}
+                {{ form_row(form.birthdate) }}
+                {{ form_row(form.gender) }}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+                <button type="submit" class="btn btn-primary">Zapisz</button>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>

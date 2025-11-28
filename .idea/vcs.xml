@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/phoenix-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/phoenix-api/deps/heroicons" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/symfony-app" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/symfony-app/app" vcs="Git" />
+  </component>
+</project>

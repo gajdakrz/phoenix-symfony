@@ -1,0 +1,9 @@
+twig:
+    file_name_pattern: '*.twig'
+    globals:
+      DATETIME_FORMAT: 'Y-m-d H:i'
+      DATE_FORMAT: 'Y-m-d'
+
+when@test:
+    twig:
+        strict_variables: true

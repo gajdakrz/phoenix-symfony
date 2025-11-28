@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: phoenix_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: phoenix_api_dev
+    ports:
+      - "5432:5432"
+
+  phoenix:
+    build: ./phoenix-api
+    container_name: phoenix_api
+    environment:
+      DATABASE_URL: "ecto://postgres:postgres@db/phoenix_api_dev"
+      SECRET_KEY_BASE: "c4YZWCbNPxEudBycgY7X4z6Ejy/1ouRo1hpCcEZgzNIMhMogCutaTMTKXy065cmR"
+      PHX_SERVER: "true"
+      MIX_ENV: dev
+      PORT: 4000
+      PHX_HOST: "0.0.0.0"
+      DOCKER: "true"
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+
+  symfony:
+    build: ./symfony-app
+    container_name: symfony_app
+    ports:
+      - "8000:80"
+    depends_on:
+      - phoenix
+    volumes:
+      - ./symfony-app/app:/var/www/html
+    environment:
+      APP_ENV: dev
+      PHOENIX_API_URL: http://phoenix:4000
